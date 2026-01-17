@@ -1,0 +1,82 @@
+# =========================
+# HỆ THỐNG & IDE
+# =========================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VSCode / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# PYTHON / AI TRAINING
+# =========================
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.env
+.venv/
+env/
+
+# Logs
+*.log
+
+# Checkpoints & Models
+*.ckpt
+*.pth
+*.pt
+*.h5
+*.keras
+*.onnx
+*.pb
+*.tflite
+
+# TensorBoard
+runs/
+
+# =========================
+# DỮ LIỆU HUẤN LUYỆN
+# =========================
+data/
+dataset/
+datasets/
+*.csv
+*.tsv
+*.json
+*.xlsx
+
+# =========================
+# THƯ VIỆN NATIVE LỚN
+# =========================
+*.dll
+*.lib
+*.pyd
+
+# =========================
+# BUILD / OUTPUT
+# =========================
+build/
+dist/
+*.egg-info/
+*.tar.gz
+*.zip
+*.pdf
+*.docx
+*.pptx
+
+# =========================
+# GIT
+# =========================
