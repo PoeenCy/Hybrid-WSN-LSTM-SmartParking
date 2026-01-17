@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+    SUMO Routes - Đầy đủ 5 parking areas
+    P1, P2: Ô tô
+    P3, P4, P5: Xe máy
+    300 người đi bộ
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    
+    <!-- ========== VEHICLE TYPE DEFINITIONS ========== -->
+    <vType id="Oto_con" vClass="passenger" color="1,0,0" speedFactor="normc(0.9,0.1,0.7,1.1)" sigma="0.5" length="4.5" minGap="2.5" maxSpeed="13.89" accel="2.6" decel="4.5"/>
+    <vType id="Xe_may" vClass="motorcycle" color="0,0,1" speedFactor="1.0" sigma="0.3" length="2.0" minGap="1.5" maxSpeed="11.11" accel="3.0" decel="5.0"/>
+    <vType id="Nguoi_di_bo" vClass="pedestrian" color="0,1,0" speedDev="0.35" width="0.6" length="0.3" minGap="0.5"/>
+    
+    
+    <!-- ========== ROUTES ========== -->
+    <!-- Route chung cho tất cả parking areas (giờ đều ở cùng dãy lanes) -->
+    <route id="route_all_parking" edges="1267462165#0 1267462165#1 1267462165#2 1267462165#3"/>
+    
+    
+    <!-- ========== ÔTÔ → P1, P2 (320 xe) ========== -->
+    
+    <flow id="car_P1_300s" type="Oto_con" route="route_all_parking" begin="0" end="3600" number="80" departLane="best" departSpeed="max">
+        <stop parkingArea="P1" duration="300" parking="true"/>
+    </flow>
+    
+    <flow id="car_P1_600s" type="Oto_con" route="route_all_parking" begin="0" end="3600" number="80" departLane="best" departSpeed="max">
+        <stop parkingArea="P1" duration="600" parking="true"/>
+    </flow>
+    
+    <flow id="car_P2_900s" type="Oto_con" route="route_all_parking" begin="0" end="3600" number="80" departLane="best" departSpeed="max">
+        <stop parkingArea="P2" duration="900" parking="true"/>
+    </flow>
+    
+    <flow id="car_P2_1200s" type="Oto_con" route="route_all_parking" begin="0" end="3600" number="80" departLane="best" departSpeed="max">
+        <stop parkingArea="P2" duration="1200" parking="true"/>
+    </flow>
+    
+    
+    <!-- ========== XE MÁY → P3, P4 (480 xe) ========== -->
+    
+    <flow id="moto_P3_300s" type="Xe_may" route="route_all_parking" begin="0" end="3600" number="120" departLane="best" departSpeed="max">
+        <stop parkingArea="P3" duration="300" parking="true"/>
+    </flow>
+    
+    <flow id="moto_P3_600s" type="Xe_may" route="route_all_parking" begin="0" end="3600" number="120" departLane="best" departSpeed="max">
+        <stop parkingArea="P3" duration="600" parking="true"/>
+    </flow>
+    
+    <flow id="moto_P4_900s" type="Xe_may" route="route_all_parking" begin="0" end="3600" number="120" departLane="best" departSpeed="max">
+        <stop parkingArea="P4" duration="900" parking="true"/>
+    </flow>
+    
+    <flow id="moto_P4_1200s" type="Xe_may" route="route_all_parking" begin="0" end="3600" number="120" departLane="best" departSpeed="max">
+        <stop parkingArea="P4" duration="1200" parking="true"/>
+    </flow>
+    
+    
+    <!-- ========== NGƯỜI ĐI BỘ (300 người/giờ) ========== -->
+    
+    <personFlow id="ped_crossing_parking" type="Nguoi_di_bo" begin="0" end="3600" personsPerHour="100">
+        <walk edges="1267462165#0 1267462165#1 1267462165#2"/>
+    </personFlow>
+    
+    <personFlow id="ped_campus_walk" type="Nguoi_di_bo" begin="0" end="3600" personsPerHour="80">
+        <walk edges="746537427#0 746537427#1 746537427#2"/>
+    </personFlow>
+    
+    <personFlow id="ped_between_buildings" type="Nguoi_di_bo" begin="0" end="3600" personsPerHour="60">
+        <walk edges="746537424#0 746537424#1 746537424#2"/>
+    </personFlow>
+    
+    <personFlow id="ped_rush_hour" type="Nguoi_di_bo" begin="0" end="1800" personsPerHour="60">
+        <walk edges="611345372 611345373"/>
+    </personFlow>
+
+</routes>

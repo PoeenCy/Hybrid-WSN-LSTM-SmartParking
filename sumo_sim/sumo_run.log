@@ -1,0 +1,10 @@
+Loading net-file from 'map.net.xml' ... done (161ms).
+Loading additional-files from 'parkings.add.xml' ... done (2ms).
+Loading route-files incrementally from 'flows_generated.rou.xml'
+Loading done.
+Simulation version 1.25.0 started with time: 0.00.
+Error: comment or processing instruction expected
+ In file 'flows_generated.rou.xml'
+ At line/column 3/25202.
+
+Quitting (on error).

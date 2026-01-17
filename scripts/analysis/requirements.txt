@@ -1,0 +1,2 @@
+# Install TensorFlow
+pip install tensorflow scikit-learn seaborn

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+               xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+    
+    <!-- ============================================================ -->
+    <!-- CẤU HÌNH MÔ PHỎNG GIAO THÔNG KHU ĐẠI HỌC - SMART PARKING -->
+    <!-- ============================================================ -->
+    
+    <!-- Đầu vào -->
+    <input>
+        <!-- Bản đồ mạng lưới đường -->
+        <net-file value="map.net.xml"/>
+        
+        <!-- File định nghĩa luồng giao thông -->
+        <route-files value="flows_generated.rou.xml"/>
+        
+        <!-- File định nghĩa các bãi đỗ xe (100 vị trí) -->
+        <additional-files value="parkings.add.xml"/>
+    </input>
+    
+    <!-- Thời gian mô phỏng -->
+    <time>
+        <!-- Bắt đầu từ giây 0 -->
+        <begin value="0"/>
+        
+        <!-- Kết thúc sau 1 giờ (3600 giây) -->
+        <end value="3600"/>
+        
+        <!-- Bước thời gian mô phỏng (giây) -->
+        <step-length value="1.0"/>
+    </time>
+    
+    <!-- Xử lý lỗi và cảnh báo -->
+    <processing>
+        <!-- CRITICAL: Teleport after 300s to prevent gridlock -->
+        <time-to-teleport value="300"/>
+        
+        <!-- Bỏ qua lỗi route không hợp lệ -->
+        <ignore-route-errors value="true"/>
+        
+        <!-- Cho phép tìm đường lại khi cần -->
+        <routing-algorithm value="dijkstra"/>
+    </processing>
+    
+    <!-- Báo cáo và thông tin -->
+    <report>
+        <!-- Hiển thị thông báo mô phỏng -->
+        <verbose value="true"/>
+        
+        <!-- Không hiển thị cảnh báo step-method -->
+        <no-step-log value="true"/>
+        
+        <!-- Hiển thị thời gian mô phỏng -->
+        <duration-log.statistics value="true"/>
+    </report>
+    
+    <!-- Cấu hình GUI (nếu chạy sumo-gui) -->
+    <gui_only>
+        <!-- Bắt đầu mô phỏng ngay -->
+        <start value="true"/>
+        
+        <!-- Delay giữa các bước (ms) - 0 = nhanh nhất -->
+        <delay value="50"/>
+        
+        <!-- Hiển thị tên đường -->
+        <gui-settings-file value=""/>
+    </gui_only>
+    
+</configuration>

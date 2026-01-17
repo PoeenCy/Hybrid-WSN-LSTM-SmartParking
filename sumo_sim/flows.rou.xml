@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!-- ============================================================ -->
+    <!-- ĐỊNH NGHĨA CÁC LOẠI PHƯƠNG TIỆN -->
+    <!-- ============================================================ -->
+    
+    <!-- Xe ô tô con - Tự động tìm đường đến bãi đỗ xe -->
+    <vType id="car" vClass="passenger" length="4.5" maxSpeed="20" accel="2.0" decel="4.5" sigma="0.5" 
+           speedFactor="normc(1.0,0.1,0.5,1.5)" color="1,0,0"/>
+    
+    <!-- Xe máy - Lưu thông trong khuôn viên -->
+    <vType id="motorcycle" vClass="motorcycle" length="2.2" width="0.8" maxSpeed="15" accel="2.5" decel="5.0" 
+           color="0,0,1"/>
+    
+    <!-- Người đi bộ -->
+    <vType id="pedestrian" vClass="pedestrian" width="0.6" length="0.6" maxSpeed="1.5" 
+           color="0,1,0"/>
+
+    <!-- ============================================================ -->
+    <!-- LUỒNG XE Ô TÔ - 300 xe/giờ với hành vi đỗ xe -->
+    <!-- ============================================================ -->
+    
+    <!-- Flow 1: Xe từ các cổng vào phía Bắc -->
+    <flow id="cars_north_1" type="car" begin="0" end="3600" probability="0.02" departLane="best" departSpeed="max">
+        <route edges="-1109037874#1 -1109037874#2 -1141519078#0"/>
+        <stop parkingArea="P1" duration="450" parking="true"/>
+    </flow>
+    
+    <flow id="cars_north_2" type="car" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max">
+        <route edges="-1141519078#3 -1141519078#4 -1141519078#5"/>
+        <stop parkingArea="P15" duration="600" parking="true"/>
+    </flow>
+    
+    <flow id="cars_north_3" type="car" begin="100" end="3600" probability="0.018" departLane="best" departSpeed="max">
+        <route edges="-1143905755#0 -1143905756#0 -1143905756#1"/>
+        <stop parkingArea="P25" duration="800" parking="true"/>
+    </flow>
+    
+    <!-- Flow 2: Xe từ các cổng vào phía Đông -->
+    <flow id="cars_east_1" type="car" begin="50" end="3600" probability="0.02" departLane="best" departSpeed="max">
+        <route edges="-1143925621#0 -1143925621#1 -1144061029"/>
+        <stop parkingArea="P30" duration="900" parking="true"/>
+    </flow>
+    
+    <flow id="cars_east_2" type="car" begin="150" end="3600" probability="0.015" departLane="best" departSpeed="max">
+        <route edges="-1144061031 -1144061033 -1144061035"/>
+        <stop parkingArea="P42" duration="1200" parking="true"/>
+    </flow>
+    
+    <flow id="cars_east_3" type="car" begin="200" end="3600" probability="0.016" departLane="best" departSpeed="max">
+        <route edges="-1144061041 -1144061042 -1144444023#1"/>
+        <stop parkingArea="P50" duration="700" parsing="true"/>
+    </flow>
+    
+    <!-- Flow 3: Xe từ các cổng vào phía Nam -->
+    <flow id="cars_south_1" type="car" begin="300" end="3600" probability="0.018" departLane="best" departSpeed="max">
+        <route edges="-1144902503#1 -1145100857 -1145145540"/>
+        <stop parkingArea="P55" duration="950" parking="true"/>
+    </flow>
+    
+    <flow id="cars_south_2" type="car" begin="250" end="3600" probability="0.015" departLane="best" departSpeed="max">
+        <route edges="-1145220873 -1145220880 -1145235475"/>
+        <stop parkingArea="P63" duration="1100" parking="true"/>
+    </flow>
+    
+    <flow id="cars_south_3" type="car" begin="350" end="3600" probability="0.017" departLane="best" departSpeed="max">
+        <route edges="-1145293170 -1145293171#0 -1145293171#1"/>
+        <stop parkingArea="P70" duration="850" parking="true"/>
+    </flow>
+    
+    <!-- Flow 4: Xe từ các cổng vào phía Tây -->
+    <flow id="cars_west_1" type="car" begin="400" end="3600" probability="0.016" departLane="best" departSpeed="max">
+        <route edges="-1146059489#0 -1146059492#0 -1146059492#1"/>
+        <stop parkingArea="P78" duration="1300" parking="true"/>
+    </flow>
+    
+    <flow id="cars_west_2" type="car" begin="450" end="3600" probability="0.014" departLane="best" departSpeed="max">
+        <route edges="-1146059511#0 -1154279492#1 -1154279493#0"/>
+        <stop parkingArea="P85" duration="750" parking="true"/>
+    </flow>
+    
+    <flow id="cars_west_3" type="car" begin="500" end="3600" probability="0.015" departLane="best" departSpeed="max">
+        <route edges="-1154279494#1 -1279195947#0 -1279195947#11"/>
+        <stop parkingArea="P92" duration="1000" parking="true"/>
+    </flow>
+
+    <!-- Flow 5: Xe luân chuyển nội bộ -->
+    <flow id="cars_internal_1" type="car" begin="600" end="3600" probability="0.012" departLane="best" departSpeed="max">
+        <route edges="-1279195947#6 -1414043902 -240216883#0"/>
+        <stop parkingArea="P97" duration="650" parking="true"/>
+    </flow>
+
+    <!-- ============================================================ -->
+    <!-- LUỒNG XE MÁY - 100 xe máy/giờ (không đỗ xe) -->
+    <!-- ============================================================ -->
+    
+    <flow id="motorcycles_flow_1" type="motorcycle" begin="0" end="3600" probability="0.01" departLane="best" departSpeed="max">
+        <route edges="-1109037874#1 -1141519078#3 -1143905755#0 -1145220873"/>
+    </flow>
+    
+    <flow id="motorcycles_flow_2" type="motorcycle" begin="100" end="3600" probability="0.008" departLane="best" departSpeed="max">
+        <route edges="-1144061029 -1145145540 -1146059489#0 -1154279492#1"/>
+    </flow>
+    
+    <flow id="motorcycles_flow_3" type="motorcycle" begin="200" end="3600" probability="0.009" departLane="best" departSpeed="max">
+        <route edges="-1279195947#0 -1145293170 -1144444023#1 -1141519078#4"/>
+    </flow>
+
+    <!-- ============================================================ -->
+    <!-- LUỒNG NGƯỜI ĐI BỘ - 200 người/giờ -->
+    <!-- ============================================================ -->
+    
+    <!-- Person flows di chuyển giữa các toà nhà -->
+    <personFlow id="pedestrians_flow_1" begin="0" end="3600" probability="0.02" type="pedestrian">
+        <walk edges="-1109037874#1 -1141519078#0 -1143905755#0"/>
+    </personFlow>
+    
+    <personFlow id="pedestrians_flow_2" begin="50" end="3600" probability="0.015" type="pedestrian">
+        <walk edges="-1144061029 -1145145540 -1146059489#0"/>
+    </personFlow>
+    
+    <personFlow id="pedestrians_flow_3" begin="100" end="3600" probability="0.018" type="pedestrian">
+        <walk edges="-1154279492#1 -1279195947#0 -1145293170"/>
+    </personFlow>
+    
+    <personFlow id="pedestrians_flow_4" begin="150" end="3600" probability="0.016" type="pedestrian">
+        <walk edges="-1145220873 -1144444023#1 -1143925621#0"/>
+    </personFlow>
+
+</routes>
