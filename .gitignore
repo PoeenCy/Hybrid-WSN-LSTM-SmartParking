@@ -48,17 +48,6 @@ env/
 runs/
 
 # =========================
-# DỮ LIỆU HUẤN LUYỆN
-# =========================
-data/
-dataset/
-datasets/
-*.csv
-*.tsv
-*.json
-*.xlsx
-
-# =========================
 # THƯ VIỆN NATIVE LỚN
 # =========================
 *.dll
@@ -78,5 +67,7 @@ dist/
 *.pptx
 
 # =========================
-# GIT
+# GIT LFS
 # =========================
+# Large data files are tracked by Git LFS
+# See .gitattributes for tracked files
