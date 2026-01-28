@@ -1,0 +1,11 @@
+Metric,LSTM
+Accuracy,99.82%
+Precision,99.58%
+Recall,99.58%
+F1-Score,99.58%
+Transition Accuracy,0.00%
+Robustness (0% Loss),99.82%
+Robustness (30% Loss),99.82%
+Robustness (50% Loss),99.54%
+Robustness (70% Loss),99.72%
+Robustness (90% Loss),98.90%

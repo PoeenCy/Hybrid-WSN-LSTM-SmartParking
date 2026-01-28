@@ -1,10 +1,22 @@
-Loading net-file from 'map.net.xml' ... done (161ms).
-Loading additional-files from 'parkings.add.xml' ... done (2ms).
+Loading net-file from 'map.net.xml' ... done (78ms).
+Loading additional-files from 'parkings.add.xml' ... done (3ms).
 Loading route-files incrementally from 'flows_generated.rou.xml'
 Loading done.
 Simulation version 1.25.0 started with time: 0.00.
-Error: comment or processing instruction expected
- In file 'flows_generated.rou.xml'
- At line/column 3/25202.
-
-Quitting (on error).
+Simulation ended at time: 3600.00.
+Reason: The final simulation step has been reached.
+Performance:
+ Duration: 0.02s
+ Real time factor: 211765
+ UPS: 0.000000
+Vehicles:
+ Inserted: 0 (Loaded: 5)
+ Running: 0
+ Waiting: 0
+Statistics (avg of 0):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00

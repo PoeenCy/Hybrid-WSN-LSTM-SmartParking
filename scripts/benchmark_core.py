@@ -36,7 +36,8 @@ assert abs(RadioModel.E_ELEC - E_ELEC_EXPECTED) < E_ELEC_TOLERANCE, \
 INITIAL_ENERGY = 0.5  # Joules - Standard research value
 PACKET_SIZE = 4000  # bits
 CTRL_PACKET_SIZE = 200  # bits
-PACKET_LOSS_RATE = 0.01
+PACKET_LOSS_RATE = 0.01  # Default: 1% (for Direct/LEACH - includes collisions)
+TDMA_ENVIRONMENTAL_LOSS_RATE = 0.005  # 0.5% for TDMA (Proposed) - only environmental noise, no collisions
 CH_PERCENTAGE = 0.10  # 10% of nodes become CHs
 
 # Traffic scaling parameters (to reduce workload and prevent early node death)
@@ -83,6 +84,9 @@ class Node:
         self.parent = None  # Can be Node or Gateway
         self.cluster_id = None  # ID of CH this node belongs to
         self.children = []  # For chain topology
+        self.buffer = []  # TDMA: Buffer for aggregated packets (list of node IDs whose data is in buffer)
+        self.tdma_slot = None  # TDMA: Assigned time slot
+        self.depth = 0  # TDMA: Depth in cluster tree (distance from CH in hops)
         
     def reset(self, energy: float = INITIAL_ENERGY):
         """Reset node to initial state"""
@@ -93,6 +97,9 @@ class Node:
         self.parent = None
         self.cluster_id = None
         self.children = []
+        self.buffer = []
+        self.tdma_slot = None
+        self.depth = 0
     
     def consume_energy(self, amount: float, operation_name: str = "unknown"):
         """
@@ -694,11 +701,102 @@ class ProposedProtocol:
         return setup_energy
     
     @staticmethod
+    def calculate_node_depths(network: Network, cluster_members: List[str], ch_id: str):
+        """
+        Calculate depth (distance from CH in hops) for each node in cluster.
+        Depth = 0 for CH, depth = 1 for direct children, etc.
+        """
+        # Reset depths
+        for member_id in cluster_members:
+            if member_id in network.nodes:
+                network.nodes[member_id].depth = -1  # Uninitialized
+        
+        # CH has depth 0
+        if ch_id in network.nodes:
+            network.nodes[ch_id].depth = 0
+        
+        # BFS from CH to calculate depths
+        queue = [ch_id]
+        visited = {ch_id}
+        
+        while queue:
+            current_id = queue.pop(0)
+            current_node = network.nodes[current_id]
+            
+            # Find all children (nodes whose parent is current)
+            for member_id in cluster_members:
+                if member_id == ch_id or member_id not in network.nodes:
+                    continue
+                member_node = network.nodes[member_id]
+                if member_node.parent == current_node and member_id not in visited:
+                    member_node.depth = current_node.depth + 1
+                    visited.add(member_id)
+                    queue.append(member_id)
+    
+    @staticmethod
+    def assign_tdma_slots(network: Network, cluster_members: List[str], ch_id: str) -> Dict[str, int]:
+        """
+        Assign TDMA time slots to cluster members.
+        
+        Rules:
+        - Leaf nodes (no children) transmit first (slot 0, 1, 2, ...)
+        - Parent nodes transmit after receiving from children
+        - Nodes at same depth can share slots (simplified: each node gets unique slot)
+        - CH doesn't need slot (transmits to gateway after all members)
+        
+        Args:
+            network: Network object
+            cluster_members: List of member node IDs in cluster (including CH)
+            ch_id: Cluster head ID
+        
+        Returns:
+            slot_assignment: Dict mapping node_id -> slot_number
+        """
+        # Calculate depths first
+        ProposedProtocol.calculate_node_depths(network, cluster_members, ch_id)
+        
+        slot_assignment = {}
+        current_slot = 0
+        
+        # Group nodes by depth
+        nodes_by_depth = defaultdict(list)
+        for member_id in cluster_members:
+            if member_id == ch_id:
+                continue  # CH doesn't get a slot
+            if member_id not in network.nodes:
+                continue
+            node = network.nodes[member_id]
+            if node.depth < 0:
+                continue  # Uninitialized depth
+            nodes_by_depth[node.depth].append(member_id)
+        
+        if not nodes_by_depth:
+            return slot_assignment
+        
+        # Assign slots from deepest (leaves) to shallowest (near CH)
+        max_depth = max(nodes_by_depth.keys())
+        
+        for depth in range(max_depth, 0, -1):  # From max_depth down to 1
+            for node_id in nodes_by_depth[depth]:
+                slot_assignment[node_id] = current_slot
+                network.nodes[node_id].tdma_slot = current_slot
+                current_slot += 1
+        
+        return slot_assignment
+    
+    @staticmethod
     def steady_phase(network: Network, events: List[Dict]) -> Tuple[int, int, float]:
         """
-        Steady phase: Smart Hybrid Routing
-        - Intra-cluster: Direct to CH (Star) or Chain based on cost
+        Steady phase: Smart Hybrid Routing with TDMA
+        - Intra-cluster: TDMA slot-based transmission (no collisions)
         - Inter-cluster: CH -> Gateway
+        
+        TDMA Process:
+        1. Assign TDMA slots (from leaves to CH)
+        2. Initialize buffers for nodes with events
+        3. Process slots in order (0 -> max_slot)
+        4. At each slot: node aggregates buffer + own data, transmits to parent
+        5. CH aggregates all received data and transmits to gateway
         
         Traffic Scaling:
         - Sample 15% of events using random.sample()
@@ -712,7 +810,6 @@ class ProposedProtocol:
         energy_consumed = 0.0
         
         alive_nodes = network.get_alive_nodes()
-        ch_packets = defaultdict(int)
         
         # Traffic Scaling: Sample events to reduce workload
         if len(events) > 0:
@@ -724,84 +821,142 @@ class ProposedProtocol:
         # Track packets per node to enforce MAX_PACKETS_PER_NODE limit
         node_packet_counts = defaultdict(int)
         
-        # Member -> CH transmission (with smart routing)
+        # Group events by cluster
+        events_by_cluster = defaultdict(list)
         for event in sampled_events:
             node_id = event.get('parking_id')
             if node_id not in alive_nodes:
                 continue
-            
             node = network.nodes[node_id]
-            if node.role == NodeRole.CLUSTER_HEAD or not node.is_alive:
+            if not node.is_alive or not node.cluster_id:
                 continue
-            
-            if not node.parent or not isinstance(node.parent, Node):
-                continue
-            
-            ch_node = node.parent
-            if not ch_node.is_alive:
-                continue
-            
             # Enforce max packets per node per round
             if node_packet_counts[node_id] >= MAX_PACKETS_PER_NODE:
                 continue
-            
-            # TX energy (direct to CH in hybrid routing)
-            dist = network.calculate_distance(node, ch_node)
-            e_tx = RadioModel.calc_tx_energy(PACKET_SIZE, dist)
-            node.consume_energy(e_tx, operation_name=f"TX to CH (Proposed, {dist:.1f}m)")
-            energy_consumed += e_tx
-            
-            if not node.is_alive:
-                continue
-            
-            # RX energy at CH
-            e_rx = RadioModel.calc_rx_energy(PACKET_SIZE)
-            ch_node.consume_energy(e_rx, operation_name="RX from Member (Proposed)")
-            energy_consumed += e_rx
-            
-            if not ch_node.is_alive:
-                continue
-            
+            events_by_cluster[node.cluster_id].append(event)
             node_packet_counts[node_id] += 1
-            ch_packets[ch_node.id] += 1
         
-        # CH -> Gateway transmission with aggregation
-        for ch_id, num_packets in ch_packets.items():
+        # Process each cluster with TDMA
+        for ch_id, cluster_events in events_by_cluster.items():
             if ch_id not in network.nodes:
                 continue
             
             ch_node = network.nodes[ch_id]
-            if not ch_node.is_alive or not ch_node.parent:
+            if not ch_node.is_alive or ch_node.role != NodeRole.CLUSTER_HEAD:
                 continue
             
+            # Get cluster members
+            cluster_members = []
+            for node_id, node in alive_nodes.items():
+                if node.cluster_id == ch_id:
+                    cluster_members.append(node_id)
+            
+            if len(cluster_members) == 0:
+                continue
+            
+            # Assign TDMA slots
+            slot_assignment = ProposedProtocol.assign_tdma_slots(network, cluster_members, ch_id)
+            
+            if not slot_assignment:
+                continue  # No valid slots assigned
+            
+            # Clear all buffers in cluster
+            for member_id in cluster_members:
+                if member_id in network.nodes:
+                    network.nodes[member_id].buffer = []
+            
+            # Initialize buffers: nodes with events have their own data in buffer
+            event_node_ids = set()
+            for event in cluster_events:
+                node_id = event.get('parking_id')
+                if node_id in network.nodes and node_id in cluster_members:
+                    network.nodes[node_id].buffer = [node_id]  # Own data
+                    event_node_ids.add(node_id)
+            
+            # Process TDMA slots in order (0 -> max_slot)
+            max_slot = max(slot_assignment.values()) if slot_assignment else -1
+            
+            for current_slot in range(max_slot + 1):
+                # Find nodes assigned to this slot
+                nodes_in_slot = [nid for nid, slot in slot_assignment.items() if slot == current_slot]
+                
+                for node_id in nodes_in_slot:
+                    if node_id not in network.nodes:
+                        continue
+                    
+                    node = network.nodes[node_id]
+                    if not node.is_alive or not node.parent:
+                        continue
+                    
+                    # Check if node has data to send
+                    if len(node.buffer) == 0:
+                        continue  # No data, skip
+                    
+                    parent_node = node.parent
+                    if not isinstance(parent_node, Node) or not parent_node.is_alive:
+                        continue
+                    
+                    # TX: Send aggregated packet to parent
+                    dist = network.calculate_distance(node, parent_node)
+                    e_tx = RadioModel.calc_tx_energy(PACKET_SIZE, dist)
+                    node.consume_energy(e_tx, operation_name=f"TX TDMA Slot {current_slot} (Proposed, {dist:.1f}m)")
+                    energy_consumed += e_tx
+                    
+                    if not node.is_alive:
+                        continue
+                    
+                    # Environmental packet loss check (very low rate for TDMA)
+                    if random.random() < TDMA_ENVIRONMENTAL_LOSS_RATE:
+                        continue  # Packet lost due to environmental noise
+                    
+                    # RX: Parent receives packet
+                    e_rx = RadioModel.calc_rx_energy(PACKET_SIZE)
+                    parent_node.consume_energy(e_rx, operation_name=f"RX TDMA Slot {current_slot} (Proposed)")
+                    energy_consumed += e_rx
+                    
+                    if not parent_node.is_alive:
+                        continue
+                    
+                    # Transfer data to parent's buffer (aggregation)
+                    parent_node.buffer.extend(node.buffer)
+                    node.buffer = []  # Clear sender's buffer
+            
+            # CH aggregates all received data and transmits to gateway
+            if len(ch_node.buffer) == 0:
+                continue  # No data received at CH
+            
+            num_original_packets = len(ch_node.buffer)  # Count original packets
+            
             # Aggregation energy
-            e_agg = RadioModel.calc_aggregation_energy(PACKET_SIZE, num_signals=num_packets)
-            ch_node.consume_energy(e_agg, operation_name=f"Aggregation (Proposed, {num_packets} signals)")
+            e_agg = RadioModel.calc_aggregation_energy(PACKET_SIZE, num_signals=num_original_packets)
+            ch_node.consume_energy(e_agg, operation_name=f"Aggregation TDMA (Proposed, {num_original_packets} signals)")
             energy_consumed += e_agg
             
             if not ch_node.is_alive:
                 continue
             
             # TX to gateway
-            if isinstance(ch_node.parent, Gateway):
-                dist = network.calculate_distance(ch_node, ch_node.parent)
-            else:
+            if not isinstance(ch_node.parent, Gateway):
                 continue
             
+            dist = network.calculate_distance(ch_node, ch_node.parent)
             e_tx = RadioModel.calc_tx_energy(PACKET_SIZE, dist)
-            ch_node.consume_energy(e_tx, operation_name=f"TX to Gateway (Proposed, {dist:.1f}m)")
+            ch_node.consume_energy(e_tx, operation_name=f"TX to Gateway TDMA (Proposed, {dist:.1f}m)")
             energy_consumed += e_tx
             
             if not ch_node.is_alive:
                 continue
             
-            # Only count as sent if CH is still alive after transmission
-            packets_sent += 1
+            # Count as sent: each original packet counts as 1 sent packet
+            packets_sent += num_original_packets
             
-            # Packet loss check - packet is delivered if it reaches gateway
-            # Only count as delivered if packet not lost
-            if random.random() >= PACKET_LOSS_RATE:
-                packets_delivered += 1
+            # Packet loss check - only environmental loss for TDMA
+            if random.random() >= TDMA_ENVIRONMENTAL_LOSS_RATE:
+                # All original packets in aggregated packet are delivered
+                packets_delivered += num_original_packets
+            
+            # Clear CH buffer
+            ch_node.buffer = []
         
         return packets_sent, packets_delivered, energy_consumed
 

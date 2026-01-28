@@ -1,0 +1,1612 @@
+================================================================================
+SUMO PARKING ROUTES VALIDATION REPORT
+================================================================================
+
+Total trips: 400
+Valid routes: 0 (0.0%)
+Invalid routes: 400 (100.0%)
+
+================================================================================
+INVALID ROUTES DETAILS
+================================================================================
+
+Trip ID: trip_0
+  Parking: P1
+  Error: No path found from '-1143905756#1' to '-994918137'
+
+Trip ID: trip_1
+  Parking: P1
+  Error: No path found from '-1144061035' to '-994918137'
+
+Trip ID: trip_2
+  Parking: P1
+  Error: No path found from '-1144061041' to '-994918137'
+
+Trip ID: trip_3
+  Parking: P1
+  Error: No path found from '-1144061041' to '-994918137'
+
+Trip ID: trip_4
+  Parking: P1
+  Error: No path found from '-1144061035' to '-994918137'
+
+Trip ID: trip_5
+  Parking: P2
+  Error: No path found from '-1279195947#0' to '1145069202#2'
+
+Trip ID: trip_6
+  Parking: P2
+  Error: No path found from '-1145220880' to '1145069202#2'
+
+Trip ID: trip_7
+  Parking: P2
+  Error: No path found from '-1279195947#0' to '1145069202#2'
+
+Trip ID: trip_8
+  Parking: P3
+  Error: No path found from '-1145220880' to '1143905772#2'
+
+Trip ID: trip_9
+  Parking: P3
+  Error: No path found from '-1144061035' to '1143905772#2'
+
+Trip ID: trip_10
+  Parking: P3
+  Error: No path found from '-1144061041' to '1143905772#2'
+
+Trip ID: trip_11
+  Parking: P3
+  Error: No path found from '-1144061041' to '1143905772#2'
+
+Trip ID: trip_12
+  Parking: P4
+  Error: No path found from '-1144061041' to '746537425#1'
+
+Trip ID: trip_13
+  Parking: P4
+  Error: No path found from '-1144061041' to '746537425#1'
+
+Trip ID: trip_14
+  Parking: P4
+  Error: No path found from '-1279195947#0' to '746537425#1'
+
+Trip ID: trip_15
+  Parking: P4
+  Error: No path found from '-1279195947#0' to '746537425#1'
+
+Trip ID: trip_16
+  Parking: P5
+  Error: No path found from '-1144061035' to '1146059501#2'
+
+Trip ID: trip_17
+  Parking: P5
+  Error: No path found from '-1144061035' to '1146059501#2'
+
+Trip ID: trip_18
+  Parking: P5
+  Error: No path found from '-1143905756#1' to '1146059501#2'
+
+Trip ID: trip_19
+  Parking: P6
+  Error: No path found from '-1144061035' to '-709199721#6'
+
+Trip ID: trip_20
+  Parking: P6
+  Error: No path found from '-1144061035' to '-709199721#6'
+
+Trip ID: trip_21
+  Parking: P6
+  Error: No path found from '-1144061041' to '-709199721#6'
+
+Trip ID: trip_22
+  Parking: P6
+  Error: No path found from '-1279195947#0' to '-709199721#6'
+
+Trip ID: trip_23
+  Parking: P7
+  Error: No path found from '-1145220880' to '290218566'
+
+Trip ID: trip_24
+  Parking: P7
+  Error: No path found from '-1279195947#0' to '290218566'
+
+Trip ID: trip_25
+  Parking: P7
+  Error: No path found from '-1144061041' to '290218566'
+
+Trip ID: trip_26
+  Parking: P7
+  Error: No path found from '-1143905756#1' to '290218566'
+
+Trip ID: trip_27
+  Parking: P7
+  Error: No path found from '-1144061041' to '290218566'
+
+Trip ID: trip_28
+  Parking: P8
+  Error: No path found from '-1144061035' to '1144921842#0'
+
+Trip ID: trip_29
+  Parking: P8
+  Error: No path found from '-1145220880' to '1144921842#0'
+
+Trip ID: trip_30
+  Parking: P8
+  Error: No path found from '-1144061035' to '1144921842#0'
+
+Trip ID: trip_31
+  Parking: P9
+  Error: No path found from '-1279195947#0' to '746537425#1'
+
+Trip ID: trip_32
+  Parking: P9
+  Error: No path found from '-1279195947#0' to '746537425#1'
+
+Trip ID: trip_33
+  Parking: P9
+  Error: No path found from '-1145220880' to '746537425#1'
+
+Trip ID: trip_34
+  Parking: P9
+  Error: No path found from '-1144061035' to '746537425#1'
+
+Trip ID: trip_35
+  Parking: P10
+  Error: No path found from '-1144061041' to '1154279494#1'
+
+Trip ID: trip_36
+  Parking: P10
+  Error: No path found from '-1144061035' to '1154279494#1'
+
+Trip ID: trip_37
+  Parking: P10
+  Error: No path found from '-1279195947#0' to '1154279494#1'
+
+Trip ID: trip_38
+  Parking: P10
+  Error: No path found from '-1145220880' to '1154279494#1'
+
+Trip ID: trip_39
+  Parking: P10
+  Error: No path found from '-1279195947#0' to '1154279494#1'
+
+Trip ID: trip_40
+  Parking: P11
+  Error: No path found from '-1144061041' to '-1144061032'
+
+Trip ID: trip_41
+  Parking: P11
+  Error: No path found from '-1143905756#1' to '-1144061032'
+
+Trip ID: trip_42
+  Parking: P11
+  Error: No path found from '-1144061041' to '-1144061032'
+
+Trip ID: trip_43
+  Parking: P11
+  Error: No path found from '-1144061035' to '-1144061032'
+
+Trip ID: trip_44
+  Parking: P12
+  Error: No path found from '-1279195947#0' to '1144902495#1'
+
+Trip ID: trip_45
+  Parking: P12
+  Error: No path found from '-1144061041' to '1144902495#1'
+
+Trip ID: trip_46
+  Parking: P12
+  Error: No path found from '-1279195947#0' to '1144902495#1'
+
+Trip ID: trip_47
+  Parking: P12
+  Error: No path found from '-1144061035' to '1144902495#1'
+
+Trip ID: trip_48
+  Parking: P13
+  Error: No path found from '-1279195947#0' to '1145145563#1'
+
+Trip ID: trip_49
+  Parking: P13
+  Error: No path found from '-1145220880' to '1145145563#1'
+
+Trip ID: trip_50
+  Parking: P13
+  Error: No path found from '-1143905756#1' to '1145145563#1'
+
+Trip ID: trip_51
+  Parking: P13
+  Error: No path found from '-1144061041' to '1145145563#1'
+
+Trip ID: trip_52
+  Parking: P14
+  Error: No path found from '-1144061041' to '1144921848#3'
+
+Trip ID: trip_53
+  Parking: P14
+  Error: No path found from '-1279195947#0' to '1144921848#3'
+
+Trip ID: trip_54
+  Parking: P14
+  Error: No path found from '-1145220880' to '1144921848#3'
+
+Trip ID: trip_55
+  Parking: P15
+  Error: No path found from '-1279195947#0' to '1145145552#1'
+
+Trip ID: trip_56
+  Parking: P15
+  Error: No path found from '-1144061035' to '1145145552#1'
+
+Trip ID: trip_57
+  Parking: P15
+  Error: No path found from '-1143905756#1' to '1145145552#1'
+
+Trip ID: trip_58
+  Parking: P15
+  Error: No path found from '-1145220880' to '1145145552#1'
+
+Trip ID: trip_59
+  Parking: P15
+  Error: No path found from '-1144061041' to '1145145552#1'
+
+Trip ID: trip_60
+  Parking: P16
+  Error: No path found from '-1143905756#1' to '1145235471#0'
+
+Trip ID: trip_61
+  Parking: P16
+  Error: No path found from '-1144061035' to '1145235471#0'
+
+Trip ID: trip_62
+  Parking: P16
+  Error: No path found from '-1144061041' to '1145235471#0'
+
+Trip ID: trip_63
+  Parking: P17
+  Error: No path found from '-1144061035' to '1145220876#2'
+
+Trip ID: trip_64
+  Parking: P17
+  Error: No path found from '-1143905756#1' to '1145220876#2'
+
+Trip ID: trip_65
+  Parking: P17
+  Error: No path found from '-1144061035' to '1145220876#2'
+
+Trip ID: trip_66
+  Parking: P18
+  Error: No path found from '-1144061035' to '-1289158607#1'
+
+Trip ID: trip_67
+  Parking: P18
+  Error: No path found from '-1279195947#0' to '-1289158607#1'
+
+Trip ID: trip_68
+  Parking: P18
+  Error: No path found from '-1144061035' to '-1289158607#1'
+
+Trip ID: trip_69
+  Parking: P18
+  Error: No path found from '-1144061035' to '-1289158607#1'
+
+Trip ID: trip_70
+  Parking: P19
+  Error: No path found from '-1143905756#1' to '709199721#5'
+
+Trip ID: trip_71
+  Parking: P19
+  Error: No path found from '-1145220880' to '709199721#5'
+
+Trip ID: trip_72
+  Parking: P19
+  Error: No path found from '-1144061041' to '709199721#5'
+
+Trip ID: trip_73
+  Parking: P20
+  Error: No path found from '-1144061035' to '1145235468'
+
+Trip ID: trip_74
+  Parking: P20
+  Error: No path found from '-1279195947#0' to '1145235468'
+
+Trip ID: trip_75
+  Parking: P20
+  Error: No path found from '-1145220880' to '1145235468'
+
+Trip ID: trip_76
+  Parking: P20
+  Error: No path found from '-1145220880' to '1145235468'
+
+Trip ID: trip_77
+  Parking: P21
+  Error: No path found from '-1279195947#0' to '1145069213#2'
+
+Trip ID: trip_78
+  Parking: P21
+  Error: No path found from '-1279195947#0' to '1145069213#2'
+
+Trip ID: trip_79
+  Parking: P21
+  Error: No path found from '-1144061035' to '1145069213#2'
+
+Trip ID: trip_80
+  Parking: P22
+  Error: No path found from '-1145220880' to '1145220893#4'
+
+Trip ID: trip_81
+  Parking: P22
+  Error: No path found from '-1144061041' to '1145220893#4'
+
+Trip ID: trip_82
+  Parking: P22
+  Error: No path found from '-1144061041' to '1145220893#4'
+
+Trip ID: trip_83
+  Parking: P23
+  Error: No path found from '-1143905756#1' to '-290218560#2'
+
+Trip ID: trip_84
+  Parking: P23
+  Error: No path found from '-1145220880' to '-290218560#2'
+
+Trip ID: trip_85
+  Parking: P23
+  Error: No path found from '-1143905756#1' to '-290218560#2'
+
+Trip ID: trip_86
+  Parking: P23
+  Error: No path found from '-1279195947#0' to '-290218560#2'
+
+Trip ID: trip_87
+  Parking: P24
+  Error: No path found from '-1143905756#1' to '1145069149#3'
+
+Trip ID: trip_88
+  Parking: P24
+  Error: No path found from '-1279195947#0' to '1145069149#3'
+
+Trip ID: trip_89
+  Parking: P24
+  Error: No path found from '-1279195947#0' to '1145069149#3'
+
+Trip ID: trip_90
+  Parking: P24
+  Error: No path found from '-1279195947#0' to '1145069149#3'
+
+Trip ID: trip_91
+  Parking: P24
+  Error: No path found from '-1144061041' to '1145069149#3'
+
+Trip ID: trip_92
+  Parking: P25
+  Error: No path found from '-1145220880' to '-709199720#0'
+
+Trip ID: trip_93
+  Parking: P25
+  Error: No path found from '-1144061035' to '-709199720#0'
+
+Trip ID: trip_94
+  Parking: P25
+  Error: No path found from '-1279195947#0' to '-709199720#0'
+
+Trip ID: trip_95
+  Parking: P25
+  Error: No path found from '-1279195947#0' to '-709199720#0'
+
+Trip ID: trip_96
+  Parking: P25
+  Error: No path found from '-1143905756#1' to '-709199720#0'
+
+Trip ID: trip_97
+  Parking: P26
+  Error: No path found from '-1144061035' to '-808278961#1'
+
+Trip ID: trip_98
+  Parking: P26
+  Error: No path found from '-1144061035' to '-808278961#1'
+
+Trip ID: trip_99
+  Parking: P26
+  Error: No path found from '-1145220880' to '-808278961#1'
+
+Trip ID: trip_100
+  Parking: P26
+  Error: No path found from '-1144061041' to '-808278961#1'
+
+Trip ID: trip_101
+  Parking: P27
+  Error: No path found from '-1144061041' to '1154279496'
+
+Trip ID: trip_102
+  Parking: P27
+  Error: No path found from '-1144061035' to '1154279496'
+
+Trip ID: trip_103
+  Parking: P27
+  Error: No path found from '-1144061035' to '1154279496'
+
+Trip ID: trip_104
+  Parking: P27
+  Error: No path found from '-1144061035' to '1154279496'
+
+Trip ID: trip_105
+  Parking: P28
+  Error: No path found from '-1145220880' to '1145220894#1'
+
+Trip ID: trip_106
+  Parking: P28
+  Error: No path found from '-1279195947#0' to '1145220894#1'
+
+Trip ID: trip_107
+  Parking: P28
+  Error: No path found from '-1144061041' to '1145220894#1'
+
+Trip ID: trip_108
+  Parking: P28
+  Error: No path found from '-1143905756#1' to '1145220894#1'
+
+Trip ID: trip_109
+  Parking: P29
+  Error: No path found from '-1143905756#1' to '1145220882#2'
+
+Trip ID: trip_110
+  Parking: P29
+  Error: No path found from '-1279195947#0' to '1145220882#2'
+
+Trip ID: trip_111
+  Parking: P29
+  Error: No path found from '-1143905756#1' to '1145220882#2'
+
+Trip ID: trip_112
+  Parking: P29
+  Error: No path found from '-1143905756#1' to '1145220882#2'
+
+Trip ID: trip_113
+  Parking: P29
+  Error: No path found from '-1279195947#0' to '1145220882#2'
+
+Trip ID: trip_114
+  Parking: P30
+  Error: No path found from '-1144061041' to '1145069197#11'
+
+Trip ID: trip_115
+  Parking: P30
+  Error: No path found from '-1143905756#1' to '1145069197#11'
+
+Trip ID: trip_116
+  Parking: P30
+  Error: No path found from '-1143905756#1' to '1145069197#11'
+
+Trip ID: trip_117
+  Parking: P30
+  Error: No path found from '-1144061035' to '1145069197#11'
+
+Trip ID: trip_118
+  Parking: P31
+  Error: No path found from '-1145220880' to '-290218560#3'
+
+Trip ID: trip_119
+  Parking: P31
+  Error: No path found from '-1144061041' to '-290218560#3'
+
+Trip ID: trip_120
+  Parking: P31
+  Error: No path found from '-1279195947#0' to '-290218560#3'
+
+Trip ID: trip_121
+  Parking: P31
+  Error: No path found from '-1279195947#0' to '-290218560#3'
+
+Trip ID: trip_122
+  Parking: P31
+  Error: No path found from '-1145220880' to '-290218560#3'
+
+Trip ID: trip_123
+  Parking: P32
+  Error: No path found from '-1143905756#1' to '1144902509#3'
+
+Trip ID: trip_124
+  Parking: P32
+  Error: No path found from '-1144061035' to '1144902509#3'
+
+Trip ID: trip_125
+  Parking: P32
+  Error: No path found from '-1144061041' to '1144902509#3'
+
+Trip ID: trip_126
+  Parking: P33
+  Error: No path found from '-1279195947#0' to '1145069169#2'
+
+Trip ID: trip_127
+  Parking: P33
+  Error: No path found from '-1144061035' to '1145069169#2'
+
+Trip ID: trip_128
+  Parking: P33
+  Error: No path found from '-1144061041' to '1145069169#2'
+
+Trip ID: trip_129
+  Parking: P33
+  Error: No path found from '-1145220880' to '1145069169#2'
+
+Trip ID: trip_130
+  Parking: P34
+  Error: No path found from '-1144061035' to '1145235471#0'
+
+Trip ID: trip_131
+  Parking: P34
+  Error: No path found from '-1145220880' to '1145235471#0'
+
+Trip ID: trip_132
+  Parking: P34
+  Error: No path found from '-1144061035' to '1145235471#0'
+
+Trip ID: trip_133
+  Parking: P34
+  Error: No path found from '-1143905756#1' to '1145235471#0'
+
+Trip ID: trip_134
+  Parking: P34
+  Error: No path found from '-1144061035' to '1145235471#0'
+
+Trip ID: trip_135
+  Parking: P35
+  Error: No path found from '-1145220880' to '808278962#6'
+
+Trip ID: trip_136
+  Parking: P35
+  Error: No path found from '-1144061041' to '808278962#6'
+
+Trip ID: trip_137
+  Parking: P35
+  Error: No path found from '-1279195947#0' to '808278962#6'
+
+Trip ID: trip_138
+  Parking: P36
+  Error: No path found from '-1143905756#1' to '1145100871#2'
+
+Trip ID: trip_139
+  Parking: P36
+  Error: No path found from '-1143905756#1' to '1145100871#2'
+
+Trip ID: trip_140
+  Parking: P36
+  Error: No path found from '-1143905756#1' to '1145100871#2'
+
+Trip ID: trip_141
+  Parking: P36
+  Error: No path found from '-1279195947#0' to '1145100871#2'
+
+Trip ID: trip_142
+  Parking: P37
+  Error: No path found from '-1145220880' to '-261125819#5'
+
+Trip ID: trip_143
+  Parking: P37
+  Error: No path found from '-1144061041' to '-261125819#5'
+
+Trip ID: trip_144
+  Parking: P37
+  Error: No path found from '-1144061035' to '-261125819#5'
+
+Trip ID: trip_145
+  Parking: P37
+  Error: No path found from '-1145220880' to '-261125819#5'
+
+Trip ID: trip_146
+  Parking: P38
+  Error: No path found from '-1144061035' to '-1146059492#0'
+
+Trip ID: trip_147
+  Parking: P38
+  Error: No path found from '-1144061041' to '-1146059492#0'
+
+Trip ID: trip_148
+  Parking: P38
+  Error: No path found from '-1279195947#0' to '-1146059492#0'
+
+Trip ID: trip_149
+  Parking: P39
+  Error: No path found from '-1143905756#1' to '1145293171#0'
+
+Trip ID: trip_150
+  Parking: P39
+  Error: No path found from '-1145220880' to '1145293171#0'
+
+Trip ID: trip_151
+  Parking: P39
+  Error: No path found from '-1143905756#1' to '1145293171#0'
+
+Trip ID: trip_152
+  Parking: P39
+  Error: No path found from '-1144061035' to '1145293171#0'
+
+Trip ID: trip_153
+  Parking: P40
+  Error: No path found from '-1144061035' to '1144921848#10'
+
+Trip ID: trip_154
+  Parking: P40
+  Error: No path found from '-1143905756#1' to '1144921848#10'
+
+Trip ID: trip_155
+  Parking: P40
+  Error: No path found from '-1144061041' to '1144921848#10'
+
+Trip ID: trip_156
+  Parking: P40
+  Error: No path found from '-1144061035' to '1144921848#10'
+
+Trip ID: trip_157
+  Parking: P41
+  Error: No path found from '-1145220880' to '1145100867#5'
+
+Trip ID: trip_158
+  Parking: P41
+  Error: No path found from '-1144061035' to '1145100867#5'
+
+Trip ID: trip_159
+  Parking: P41
+  Error: No path found from '-1144061035' to '1145100867#5'
+
+Trip ID: trip_160
+  Parking: P41
+  Error: No path found from '-1143905756#1' to '1145100867#5'
+
+Trip ID: trip_161
+  Parking: P42
+  Error: No path found from '-1144061041' to '290218560#3'
+
+Trip ID: trip_162
+  Parking: P42
+  Error: No path found from '-1144061035' to '290218560#3'
+
+Trip ID: trip_163
+  Parking: P42
+  Error: No path found from '-1144061041' to '290218560#3'
+
+Trip ID: trip_164
+  Parking: P42
+  Error: No path found from '-1145220880' to '290218560#3'
+
+Trip ID: trip_165
+  Parking: P42
+  Error: No path found from '-1145220880' to '290218560#3'
+
+Trip ID: trip_166
+  Parking: P43
+  Error: No path found from '-1144061035' to '1217413269#1'
+
+Trip ID: trip_167
+  Parking: P43
+  Error: No path found from '-1145220880' to '1217413269#1'
+
+Trip ID: trip_168
+  Parking: P43
+  Error: No path found from '-1144061035' to '1217413269#1'
+
+Trip ID: trip_169
+  Parking: P43
+  Error: No path found from '-1144061041' to '1217413269#1'
+
+Trip ID: trip_170
+  Parking: P44
+  Error: No path found from '-1279195947#0' to '1143905772#2'
+
+Trip ID: trip_171
+  Parking: P44
+  Error: No path found from '-1279195947#0' to '1143905772#2'
+
+Trip ID: trip_172
+  Parking: P44
+  Error: No path found from '-1145220880' to '1143905772#2'
+
+Trip ID: trip_173
+  Parking: P44
+  Error: No path found from '-1279195947#0' to '1143905772#2'
+
+Trip ID: trip_174
+  Parking: P45
+  Error: No path found from '-1145220880' to '709199721#6'
+
+Trip ID: trip_175
+  Parking: P45
+  Error: No path found from '-1145220880' to '709199721#6'
+
+Trip ID: trip_176
+  Parking: P45
+  Error: No path found from '-1144061035' to '709199721#6'
+
+Trip ID: trip_177
+  Parking: P45
+  Error: No path found from '-1143905756#1' to '709199721#6'
+
+Trip ID: trip_178
+  Parking: P45
+  Error: No path found from '-1279195947#0' to '709199721#6'
+
+Trip ID: trip_179
+  Parking: P46
+  Error: No path found from '-1143905756#1' to '1146059502#1'
+
+Trip ID: trip_180
+  Parking: P46
+  Error: No path found from '-1143905756#1' to '1146059502#1'
+
+Trip ID: trip_181
+  Parking: P46
+  Error: No path found from '-1143905756#1' to '1146059502#1'
+
+Trip ID: trip_182
+  Parking: P46
+  Error: No path found from '-1144061041' to '1146059502#1'
+
+Trip ID: trip_183
+  Parking: P47
+  Error: No path found from '-1145220880' to '1145235480#3'
+
+Trip ID: trip_184
+  Parking: P47
+  Error: No path found from '-1144061035' to '1145235480#3'
+
+Trip ID: trip_185
+  Parking: P47
+  Error: No path found from '-1145220880' to '1145235480#3'
+
+Trip ID: trip_186
+  Parking: P48
+  Error: No path found from '-1145220880' to '1143905772#0'
+
+Trip ID: trip_187
+  Parking: P48
+  Error: No path found from '-1145220880' to '1143905772#0'
+
+Trip ID: trip_188
+  Parking: P48
+  Error: No path found from '-1144061041' to '1143905772#0'
+
+Trip ID: trip_189
+  Parking: P48
+  Error: No path found from '-1145220880' to '1143905772#0'
+
+Trip ID: trip_190
+  Parking: P49
+  Error: No path found from '-1145220880' to '-709199721#5'
+
+Trip ID: trip_191
+  Parking: P49
+  Error: No path found from '-1279195947#0' to '-709199721#5'
+
+Trip ID: trip_192
+  Parking: P49
+  Error: No path found from '-1145220880' to '-709199721#5'
+
+Trip ID: trip_193
+  Parking: P50
+  Error: No path found from '-1145220880' to '-899820448'
+
+Trip ID: trip_194
+  Parking: P50
+  Error: No path found from '-1143905756#1' to '-899820448'
+
+Trip ID: trip_195
+  Parking: P50
+  Error: No path found from '-1144061035' to '-899820448'
+
+Trip ID: trip_196
+  Parking: P51
+  Error: No path found from '-1144061041' to '1144902495#1'
+
+Trip ID: trip_197
+  Parking: P51
+  Error: No path found from '-1144061041' to '1144902495#1'
+
+Trip ID: trip_198
+  Parking: P51
+  Error: No path found from '-1144061035' to '1144902495#1'
+
+Trip ID: trip_199
+  Parking: P51
+  Error: No path found from '-1144061041' to '1144902495#1'
+
+Trip ID: trip_200
+  Parking: P52
+  Error: No path found from '-1144061035' to '1146059501#2'
+
+Trip ID: trip_201
+  Parking: P52
+  Error: No path found from '-1143905756#1' to '1146059501#2'
+
+Trip ID: trip_202
+  Parking: P52
+  Error: No path found from '-1145220880' to '1146059501#2'
+
+Trip ID: trip_203
+  Parking: P52
+  Error: No path found from '-1145220880' to '1146059501#2'
+
+Trip ID: trip_204
+  Parking: P53
+  Error: No path found from '-1143905756#1' to '1145235475'
+
+Trip ID: trip_205
+  Parking: P53
+  Error: No path found from '-1144061041' to '1145235475'
+
+Trip ID: trip_206
+  Parking: P53
+  Error: No path found from '-1144061035' to '1145235475'
+
+Trip ID: trip_207
+  Parking: P54
+  Error: No path found from '-1144061035' to '1289158607#1'
+
+Trip ID: trip_208
+  Parking: P54
+  Error: No path found from '-1144061041' to '1289158607#1'
+
+Trip ID: trip_209
+  Parking: P54
+  Error: No path found from '-1145220880' to '1289158607#1'
+
+Trip ID: trip_210
+  Parking: P55
+  Error: No path found from '-1144061035' to '808278962#2'
+
+Trip ID: trip_211
+  Parking: P55
+  Error: No path found from '-1144061035' to '808278962#2'
+
+Trip ID: trip_212
+  Parking: P55
+  Error: No path found from '-1279195947#0' to '808278962#2'
+
+Trip ID: trip_213
+  Parking: P55
+  Error: No path found from '-1279195947#0' to '808278962#2'
+
+Trip ID: trip_214
+  Parking: P55
+  Error: No path found from '-1145220880' to '808278962#2'
+
+Trip ID: trip_215
+  Parking: P56
+  Error: No path found from '-1279195947#0' to '-1144444023#1'
+
+Trip ID: trip_216
+  Parking: P56
+  Error: No path found from '-1144061041' to '-1144444023#1'
+
+Trip ID: trip_217
+  Parking: P56
+  Error: No path found from '-1279195947#0' to '-1144444023#1'
+
+Trip ID: trip_218
+  Parking: P56
+  Error: No path found from '-1144061041' to '-1144444023#1'
+
+Trip ID: trip_219
+  Parking: P56
+  Error: No path found from '-1145220880' to '-1144444023#1'
+
+Trip ID: trip_220
+  Parking: P57
+  Error: No path found from '-1279195947#0' to '1141519078#3'
+
+Trip ID: trip_221
+  Parking: P57
+  Error: No path found from '-1144061041' to '1141519078#3'
+
+Trip ID: trip_222
+  Parking: P57
+  Error: No path found from '-1144061041' to '1141519078#3'
+
+Trip ID: trip_223
+  Parking: P57
+  Error: No path found from '-1145220880' to '1141519078#3'
+
+Trip ID: trip_224
+  Parking: P57
+  Error: No path found from '-1144061035' to '1141519078#3'
+
+Trip ID: trip_225
+  Parking: P58
+  Error: No path found from '-1279195947#0' to '709199721#5'
+
+Trip ID: trip_226
+  Parking: P58
+  Error: No path found from '-1145220880' to '709199721#5'
+
+Trip ID: trip_227
+  Parking: P58
+  Error: No path found from '-1143905756#1' to '709199721#5'
+
+Trip ID: trip_228
+  Parking: P58
+  Error: No path found from '-1143905756#1' to '709199721#5'
+
+Trip ID: trip_229
+  Parking: P58
+  Error: No path found from '-1145220880' to '709199721#5'
+
+Trip ID: trip_230
+  Parking: P59
+  Error: No path found from '-1143905756#1' to '1145145563#1'
+
+Trip ID: trip_231
+  Parking: P59
+  Error: No path found from '-1143905756#1' to '1145145563#1'
+
+Trip ID: trip_232
+  Parking: P59
+  Error: No path found from '-1144061035' to '1145145563#1'
+
+Trip ID: trip_233
+  Parking: P59
+  Error: No path found from '-1143905756#1' to '1145145563#1'
+
+Trip ID: trip_234
+  Parking: P59
+  Error: No path found from '-1279195947#0' to '1145145563#1'
+
+Trip ID: trip_235
+  Parking: P60
+  Error: No path found from '-1144061041' to '1146059507#1'
+
+Trip ID: trip_236
+  Parking: P60
+  Error: No path found from '-1145220880' to '1146059507#1'
+
+Trip ID: trip_237
+  Parking: P60
+  Error: No path found from '-1145220880' to '1146059507#1'
+
+Trip ID: trip_238
+  Parking: P61
+  Error: No path found from '-1144061041' to '-1141519078#3'
+
+Trip ID: trip_239
+  Parking: P61
+  Error: No path found from '-1144061035' to '-1141519078#3'
+
+Trip ID: trip_240
+  Parking: P61
+  Error: No path found from '-1143905756#1' to '-1141519078#3'
+
+Trip ID: trip_241
+  Parking: P61
+  Error: No path found from '-1143905756#1' to '-1141519078#3'
+
+Trip ID: trip_242
+  Parking: P61
+  Error: No path found from '-1279195947#0' to '-1141519078#3'
+
+Trip ID: trip_243
+  Parking: P62
+  Error: No path found from '-1143905756#1' to '1145069195#0'
+
+Trip ID: trip_244
+  Parking: P62
+  Error: No path found from '-1143905756#1' to '1145069195#0'
+
+Trip ID: trip_245
+  Parking: P62
+  Error: No path found from '-1144061035' to '1145069195#0'
+
+Trip ID: trip_246
+  Parking: P62
+  Error: No path found from '-1143905756#1' to '1145069195#0'
+
+Trip ID: trip_247
+  Parking: P63
+  Error: No path found from '-1144061035' to '1144902513#7'
+
+Trip ID: trip_248
+  Parking: P63
+  Error: No path found from '-1143905756#1' to '1144902513#7'
+
+Trip ID: trip_249
+  Parking: P63
+  Error: No path found from '-1279195947#0' to '1144902513#7'
+
+Trip ID: trip_250
+  Parking: P64
+  Error: No path found from '-1143905756#1' to '-808278962#3'
+
+Trip ID: trip_251
+  Parking: P64
+  Error: No path found from '-1144061035' to '-808278962#3'
+
+Trip ID: trip_252
+  Parking: P64
+  Error: No path found from '-1279195947#0' to '-808278962#3'
+
+Trip ID: trip_253
+  Parking: P64
+  Error: No path found from '-1144061041' to '-808278962#3'
+
+Trip ID: trip_254
+  Parking: P65
+  Error: No path found from '-1144061035' to '1145069217#5'
+
+Trip ID: trip_255
+  Parking: P65
+  Error: No path found from '-1144061041' to '1145069217#5'
+
+Trip ID: trip_256
+  Parking: P65
+  Error: No path found from '-1143905756#1' to '1145069217#5'
+
+Trip ID: trip_257
+  Parking: P66
+  Error: No path found from '-1143905756#1' to '611703588#2'
+
+Trip ID: trip_258
+  Parking: P66
+  Error: No path found from '-1143905756#1' to '611703588#2'
+
+Trip ID: trip_259
+  Parking: P66
+  Error: No path found from '-1144061041' to '611703588#2'
+
+Trip ID: trip_260
+  Parking: P66
+  Error: No path found from '-1144061041' to '611703588#2'
+
+Trip ID: trip_261
+  Parking: P67
+  Error: No path found from '-1144061035' to '1144061037#1'
+
+Trip ID: trip_262
+  Parking: P67
+  Error: No path found from '-1143905756#1' to '1144061037#1'
+
+Trip ID: trip_263
+  Parking: P67
+  Error: No path found from '-1144061041' to '1144061037#1'
+
+Trip ID: trip_264
+  Parking: P67
+  Error: No path found from '-1279195947#0' to '1144061037#1'
+
+Trip ID: trip_265
+  Parking: P67
+  Error: No path found from '-1279195947#0' to '1144061037#1'
+
+Trip ID: trip_266
+  Parking: P68
+  Error: No path found from '-1143905756#1' to '1144902495#5'
+
+Trip ID: trip_267
+  Parking: P68
+  Error: No path found from '-1143905756#1' to '1144902495#5'
+
+Trip ID: trip_268
+  Parking: P68
+  Error: No path found from '-1279195947#0' to '1144902495#5'
+
+Trip ID: trip_269
+  Parking: P68
+  Error: No path found from '-1144061035' to '1144902495#5'
+
+Trip ID: trip_270
+  Parking: P69
+  Error: No path found from '-1144061035' to '709199721#2'
+
+Trip ID: trip_271
+  Parking: P69
+  Error: No path found from '-1279195947#0' to '709199721#2'
+
+Trip ID: trip_272
+  Parking: P69
+  Error: No path found from '-1144061041' to '709199721#2'
+
+Trip ID: trip_273
+  Parking: P69
+  Error: No path found from '-1279195947#0' to '709199721#2'
+
+Trip ID: trip_274
+  Parking: P70
+  Error: No path found from '-1144061035' to '1145100870#5'
+
+Trip ID: trip_275
+  Parking: P70
+  Error: No path found from '-1145220880' to '1145100870#5'
+
+Trip ID: trip_276
+  Parking: P70
+  Error: No path found from '-1143905756#1' to '1145100870#5'
+
+Trip ID: trip_277
+  Parking: P70
+  Error: No path found from '-1145220880' to '1145100870#5'
+
+Trip ID: trip_278
+  Parking: P71
+  Error: No path found from '-1144061035' to '-994918137'
+
+Trip ID: trip_279
+  Parking: P71
+  Error: No path found from '-1144061041' to '-994918137'
+
+Trip ID: trip_280
+  Parking: P71
+  Error: No path found from '-1143905756#1' to '-994918137'
+
+Trip ID: trip_281
+  Parking: P72
+  Error: No path found from '-1145220880' to '1145100864#3'
+
+Trip ID: trip_282
+  Parking: P72
+  Error: No path found from '-1143905756#1' to '1145100864#3'
+
+Trip ID: trip_283
+  Parking: P72
+  Error: No path found from '-1143905756#1' to '1145100864#3'
+
+Trip ID: trip_284
+  Parking: P72
+  Error: No path found from '-1145220880' to '1145100864#3'
+
+Trip ID: trip_285
+  Parking: P72
+  Error: No path found from '-1279195947#0' to '1145100864#3'
+
+Trip ID: trip_286
+  Parking: P73
+  Error: No path found from '-1279195947#0' to '1145069167'
+
+Trip ID: trip_287
+  Parking: P73
+  Error: No path found from '-1144061041' to '1145069167'
+
+Trip ID: trip_288
+  Parking: P73
+  Error: No path found from '-1279195947#0' to '1145069167'
+
+Trip ID: trip_289
+  Parking: P74
+  Error: No path found from '-1279195947#0' to '-709199720#0'
+
+Trip ID: trip_290
+  Parking: P74
+  Error: No path found from '-1145220880' to '-709199720#0'
+
+Trip ID: trip_291
+  Parking: P74
+  Error: No path found from '-1143905756#1' to '-709199720#0'
+
+Trip ID: trip_292
+  Parking: P75
+  Error: No path found from '-1145220880' to '261125819#6'
+
+Trip ID: trip_293
+  Parking: P75
+  Error: No path found from '-1143905756#1' to '261125819#6'
+
+Trip ID: trip_294
+  Parking: P75
+  Error: No path found from '-1143905756#1' to '261125819#6'
+
+Trip ID: trip_295
+  Parking: P76
+  Error: No path found from '-1143905756#1' to '709199721#3'
+
+Trip ID: trip_296
+  Parking: P76
+  Error: No path found from '-1143905756#1' to '709199721#3'
+
+Trip ID: trip_297
+  Parking: P76
+  Error: No path found from '-1279195947#0' to '709199721#3'
+
+Trip ID: trip_298
+  Parking: P76
+  Error: No path found from '-1144061041' to '709199721#3'
+
+Trip ID: trip_299
+  Parking: P76
+  Error: No path found from '-1143905756#1' to '709199721#3'
+
+Trip ID: trip_300
+  Parking: P77
+  Error: No path found from '-1144061041' to '1143905751#4'
+
+Trip ID: trip_301
+  Parking: P77
+  Error: No path found from '-1145220880' to '1143905751#4'
+
+Trip ID: trip_302
+  Parking: P77
+  Error: No path found from '-1144061035' to '1143905751#4'
+
+Trip ID: trip_303
+  Parking: P78
+  Error: No path found from '-1145220880' to '808278961#1'
+
+Trip ID: trip_304
+  Parking: P78
+  Error: No path found from '-1143905756#1' to '808278961#1'
+
+Trip ID: trip_305
+  Parking: P78
+  Error: No path found from '-1143905756#1' to '808278961#1'
+
+Trip ID: trip_306
+  Parking: P78
+  Error: No path found from '-1144061041' to '808278961#1'
+
+Trip ID: trip_307
+  Parking: P78
+  Error: No path found from '-1144061035' to '808278961#1'
+
+Trip ID: trip_308
+  Parking: P79
+  Error: No path found from '-1279195947#0' to '709199721#10'
+
+Trip ID: trip_309
+  Parking: P79
+  Error: No path found from '-1144061035' to '709199721#10'
+
+Trip ID: trip_310
+  Parking: P79
+  Error: No path found from '-1144061041' to '709199721#10'
+
+Trip ID: trip_311
+  Parking: P79
+  Error: No path found from '-1145220880' to '709199721#10'
+
+Trip ID: trip_312
+  Parking: P80
+  Error: No path found from '-1143905756#1' to '1146059501#2'
+
+Trip ID: trip_313
+  Parking: P80
+  Error: No path found from '-1145220880' to '1146059501#2'
+
+Trip ID: trip_314
+  Parking: P80
+  Error: No path found from '-1279195947#0' to '1146059501#2'
+
+Trip ID: trip_315
+  Parking: P80
+  Error: No path found from '-1144061035' to '1146059501#2'
+
+Trip ID: trip_316
+  Parking: P80
+  Error: No path found from '-1144061035' to '1146059501#2'
+
+Trip ID: trip_317
+  Parking: P81
+  Error: No path found from '-1143905756#1' to '709199721#7'
+
+Trip ID: trip_318
+  Parking: P81
+  Error: No path found from '-1144061041' to '709199721#7'
+
+Trip ID: trip_319
+  Parking: P81
+  Error: No path found from '-1279195947#0' to '709199721#7'
+
+Trip ID: trip_320
+  Parking: P82
+  Error: No path found from '-1144061035' to '1144921842#1'
+
+Trip ID: trip_321
+  Parking: P82
+  Error: No path found from '-1145220880' to '1144921842#1'
+
+Trip ID: trip_322
+  Parking: P82
+  Error: No path found from '-1279195947#0' to '1144921842#1'
+
+Trip ID: trip_323
+  Parking: P82
+  Error: No path found from '-1145220880' to '1144921842#1'
+
+Trip ID: trip_324
+  Parking: P82
+  Error: No path found from '-1144061035' to '1144921842#1'
+
+Trip ID: trip_325
+  Parking: P83
+  Error: No path found from '-1145220880' to '1145235480#3'
+
+Trip ID: trip_326
+  Parking: P83
+  Error: No path found from '-1145220880' to '1145235480#3'
+
+Trip ID: trip_327
+  Parking: P83
+  Error: No path found from '-1144061035' to '1145235480#3'
+
+Trip ID: trip_328
+  Parking: P83
+  Error: No path found from '-1144061035' to '1145235480#3'
+
+Trip ID: trip_329
+  Parking: P83
+  Error: No path found from '-1144061041' to '1145235480#3'
+
+Trip ID: trip_330
+  Parking: P84
+  Error: No path found from '-1145220880' to '1145235467#1'
+
+Trip ID: trip_331
+  Parking: P84
+  Error: No path found from '-1145220880' to '1145235467#1'
+
+Trip ID: trip_332
+  Parking: P84
+  Error: No path found from '-1144061041' to '1145235467#1'
+
+Trip ID: trip_333
+  Parking: P84
+  Error: No path found from '-1143905756#1' to '1145235467#1'
+
+Trip ID: trip_334
+  Parking: P85
+  Error: No path found from '-1144061041' to '686579337#0'
+
+Trip ID: trip_335
+  Parking: P85
+  Error: No path found from '-1145220880' to '686579337#0'
+
+Trip ID: trip_336
+  Parking: P85
+  Error: No path found from '-1279195947#0' to '686579337#0'
+
+Trip ID: trip_337
+  Parking: P85
+  Error: No path found from '-1144061035' to '686579337#0'
+
+Trip ID: trip_338
+  Parking: P85
+  Error: No path found from '-1144061035' to '686579337#0'
+
+Trip ID: trip_339
+  Parking: P86
+  Error: No path found from '-1144061041' to '1145069171#0'
+
+Trip ID: trip_340
+  Parking: P86
+  Error: No path found from '-1145220880' to '1145069171#0'
+
+Trip ID: trip_341
+  Parking: P86
+  Error: No path found from '-1144061041' to '1145069171#0'
+
+Trip ID: trip_342
+  Parking: P86
+  Error: No path found from '-1144061041' to '1145069171#0'
+
+Trip ID: trip_343
+  Parking: P86
+  Error: No path found from '-1143905756#1' to '1145069171#0'
+
+Trip ID: trip_344
+  Parking: P87
+  Error: No path found from '-1279195947#0' to '1145145563#0'
+
+Trip ID: trip_345
+  Parking: P87
+  Error: No path found from '-1144061035' to '1145145563#0'
+
+Trip ID: trip_346
+  Parking: P87
+  Error: No path found from '-1144061041' to '1145145563#0'
+
+Trip ID: trip_347
+  Parking: P87
+  Error: No path found from '-1279195947#0' to '1145145563#0'
+
+Trip ID: trip_348
+  Parking: P88
+  Error: No path found from '-1279195947#0' to '808278962#2'
+
+Trip ID: trip_349
+  Parking: P88
+  Error: No path found from '-1145220880' to '808278962#2'
+
+Trip ID: trip_350
+  Parking: P88
+  Error: No path found from '-1145220880' to '808278962#2'
+
+Trip ID: trip_351
+  Parking: P88
+  Error: No path found from '-1145220880' to '808278962#2'
+
+Trip ID: trip_352
+  Parking: P88
+  Error: No path found from '-1144061035' to '808278962#2'
+
+Trip ID: trip_353
+  Parking: P89
+  Error: No path found from '-1279195947#0' to '1144921848#9'
+
+Trip ID: trip_354
+  Parking: P89
+  Error: No path found from '-1143905756#1' to '1144921848#9'
+
+Trip ID: trip_355
+  Parking: P89
+  Error: No path found from '-1144061035' to '1144921848#9'
+
+Trip ID: trip_356
+  Parking: P90
+  Error: No path found from '-1144061035' to '-261125819#7'
+
+Trip ID: trip_357
+  Parking: P90
+  Error: No path found from '-1143905756#1' to '-261125819#7'
+
+Trip ID: trip_358
+  Parking: P90
+  Error: No path found from '-1143905756#1' to '-261125819#7'
+
+Trip ID: trip_359
+  Parking: P90
+  Error: No path found from '-1143905756#1' to '-261125819#7'
+
+Trip ID: trip_360
+  Parking: P91
+  Error: No path found from '-1279195947#0' to '-1146059492#0'
+
+Trip ID: trip_361
+  Parking: P91
+  Error: No path found from '-1144061035' to '-1146059492#0'
+
+Trip ID: trip_362
+  Parking: P91
+  Error: No path found from '-1144061035' to '-1146059492#0'
+
+Trip ID: trip_363
+  Parking: P92
+  Error: No path found from '-1144061035' to '-290218560#3'
+
+Trip ID: trip_364
+  Parking: P92
+  Error: No path found from '-1144061041' to '-290218560#3'
+
+Trip ID: trip_365
+  Parking: P92
+  Error: No path found from '-1144061041' to '-290218560#3'
+
+Trip ID: trip_366
+  Parking: P92
+  Error: No path found from '-1144061035' to '-290218560#3'
+
+Trip ID: trip_367
+  Parking: P92
+  Error: No path found from '-1143905756#1' to '-290218560#3'
+
+Trip ID: trip_368
+  Parking: P93
+  Error: No path found from '-1144061035' to '1145069202#8'
+
+Trip ID: trip_369
+  Parking: P93
+  Error: No path found from '-1143905756#1' to '1145069202#8'
+
+Trip ID: trip_370
+  Parking: P93
+  Error: No path found from '-1143905756#1' to '1145069202#8'
+
+Trip ID: trip_371
+  Parking: P93
+  Error: No path found from '-1145220880' to '1145069202#8'
+
+Trip ID: trip_372
+  Parking: P93
+  Error: No path found from '-1144061041' to '1145069202#8'
+
+Trip ID: trip_373
+  Parking: P94
+  Error: No path found from '-1144061035' to '1144921848#12'
+
+Trip ID: trip_374
+  Parking: P94
+  Error: No path found from '-1279195947#0' to '1144921848#12'
+
+Trip ID: trip_375
+  Parking: P94
+  Error: No path found from '-1145220880' to '1144921848#12'
+
+Trip ID: trip_376
+  Parking: P94
+  Error: No path found from '-1279195947#0' to '1144921848#12'
+
+Trip ID: trip_377
+  Parking: P95
+  Error: No path found from '-1143905756#1' to '240216883#0'
+
+Trip ID: trip_378
+  Parking: P95
+  Error: No path found from '-1143905756#1' to '240216883#0'
+
+Trip ID: trip_379
+  Parking: P95
+  Error: No path found from '-1145220880' to '240216883#0'
+
+Trip ID: trip_380
+  Parking: P96
+  Error: No path found from '-1143905756#1' to '240216883#0'
+
+Trip ID: trip_381
+  Parking: P96
+  Error: No path found from '-1144061041' to '240216883#0'
+
+Trip ID: trip_382
+  Parking: P96
+  Error: No path found from '-1143905756#1' to '240216883#0'
+
+Trip ID: trip_383
+  Parking: P97
+  Error: No path found from '-1144061035' to '1144902518#1'
+
+Trip ID: trip_384
+  Parking: P97
+  Error: No path found from '-1143905756#1' to '1144902518#1'
+
+Trip ID: trip_385
+  Parking: P97
+  Error: No path found from '-1144061041' to '1144902518#1'
+
+Trip ID: trip_386
+  Parking: P97
+  Error: No path found from '-1144061035' to '1144902518#1'
+
+Trip ID: trip_387
+  Parking: P97
+  Error: No path found from '-1143905756#1' to '1144902518#1'
+
+Trip ID: trip_388
+  Parking: P98
+  Error: No path found from '-1145220880' to '1146059502#2'
+
+Trip ID: trip_389
+  Parking: P98
+  Error: No path found from '-1145220880' to '1146059502#2'
+
+Trip ID: trip_390
+  Parking: P98
+  Error: No path found from '-1145220880' to '1146059502#2'
+
+Trip ID: trip_391
+  Parking: P98
+  Error: No path found from '-1143905756#1' to '1146059502#2'
+
+Trip ID: trip_392
+  Parking: P98
+  Error: No path found from '-1144061035' to '1146059502#2'
+
+Trip ID: trip_393
+  Parking: P99
+  Error: No path found from '-1143905756#1' to '1146029038'
+
+Trip ID: trip_394
+  Parking: P99
+  Error: No path found from '-1279195947#0' to '1146029038'
+
+Trip ID: trip_395
+  Parking: P99
+  Error: No path found from '-1144061041' to '1146029038'
+
+Trip ID: trip_396
+  Parking: P99
+  Error: No path found from '-1144061035' to '1146029038'
+
+Trip ID: trip_397
+  Parking: P100
+  Error: No path found from '-1144061035' to '-240216884'
+
+Trip ID: trip_398
+  Parking: P100
+  Error: No path found from '-1144061041' to '-240216884'
+
+Trip ID: trip_399
+  Parking: P100
+  Error: No path found from '-1144061035' to '-240216884'
+

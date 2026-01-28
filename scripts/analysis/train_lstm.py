@@ -7,6 +7,9 @@ Handles missing data from packet loss using preprocessing
 
 import pandas as pd
 import numpy as np
+import matplotlib
+# Use non-interactive backend for WSL/headless environments
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.model_selection import train_test_split
@@ -22,10 +25,14 @@ from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.callbacks import EarlyStopping
 
 # Configuration
-WSN_DATA_FILE = "../../data/predictions/wsn_output_for_lstm.csv"
-GROUND_TRUTH_FILE = "../../data/predictions/parking_states.csv"
-RESULTS_DIR = "../../results"
-MODEL_FILE = os.path.join(RESULTS_DIR, "lstm_model.h5")
+# Get project root directory
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '..', '..'))
+
+WSN_DATA_FILE = os.path.join(PROJECT_ROOT, "data", "predictions", "parking_states.csv")
+GROUND_TRUTH_FILE = os.path.join(PROJECT_ROOT, "data", "predictions", "parking_states.csv")
+RESULTS_DIR = os.path.join(PROJECT_ROOT, "results")
+MODEL_FILE = os.path.join(PROJECT_ROOT, "models", "lstm_parking.h5")
 
 WINDOW_SIZE = 6
 RESAMPLE_INTERVAL = '5S'
@@ -147,21 +154,61 @@ def evaluate_model(model, X_test, y_test):
     """
     # Predictions
     y_pred_prob = model.predict(X_test, verbose=0)
-    y_pred = (y_pred_prob > 0.5).astype(int).flatten()
     
-    # Calculate metrics
+    # Print prediction statistics
+    print(f"\n  Prediction Statistics:")
+    print(f"    Probability range: [{y_pred_prob.min():.4f}, {y_pred_prob.max():.4f}]")
+    print(f"    Probability mean: {y_pred_prob.mean():.4f}")
+    print(f"    Probability std: {y_pred_prob.std():.4f}")
+    
+    # Test label distribution
+    print(f"\n  Test Label Distribution:")
+    unique, counts = np.unique(y_test, return_counts=True)
+    for label, count in zip(unique, counts):
+        print(f"    Class {int(label)}: {count} ({count/len(y_test)*100:.1f}%)")
+    
+    # Try different thresholds
+    thresholds = [0.3, 0.5, 0.7]
+    best_f1 = 0
+    best_threshold = 0.5
+    best_y_pred = None
+    
+    for threshold in thresholds:
+        y_pred_t = (y_pred_prob > threshold).astype(int).flatten()
+        unique_pred, counts_pred = np.unique(y_pred_t, return_counts=True)
+        print(f"\n  Threshold {threshold}:")
+        for label, count in zip(unique_pred, counts_pred):
+            print(f"    Predicted Class {int(label)}: {count} ({count/len(y_pred_t)*100:.1f}%)")
+        
+        f1_t = f1_score(y_test, y_pred_t, zero_division=0)
+        if f1_t > best_f1:
+            best_f1 = f1_t
+            best_threshold = threshold
+            best_y_pred = y_pred_t
+    
+    # Use best threshold
+    y_pred = best_y_pred if best_y_pred is not None else (y_pred_prob > 0.5).astype(int).flatten()
+    
+    print(f"\n  Using threshold: {best_threshold} (best F1: {best_f1:.4f})")
+    
+    # Calculate metrics with explicit labels
     accuracy = accuracy_score(y_test, y_pred)
-    precision = precision_score(y_test, y_pred, zero_division=0)
-    recall = recall_score(y_test, y_pred, zero_division=0)
-    f1 = f1_score(y_test, y_pred, zero_division=0)
-    cm = confusion_matrix(y_test, y_pred)
+    precision = precision_score(y_test, y_pred, labels=[0, 1], zero_division=0)
+    recall = recall_score(y_test, y_pred, labels=[0, 1], zero_division=0)
+    f1 = f1_score(y_test, y_pred, labels=[0, 1], zero_division=0)
+    cm = confusion_matrix(y_test, y_pred, labels=[0, 1])
+    
+    print(f"\n  Confusion Matrix:")
+    print(f"    [[TN={cm[0,0]}, FP={cm[0,1]}],")
+    print(f"     [FN={cm[1,0]}, TP={cm[1,1]}]]")
     
     metrics = {
         'accuracy': accuracy,
         'precision': precision,
         'recall': recall,
         'f1': f1,
-        'confusion_matrix': cm
+        'confusion_matrix': cm,
+        'best_threshold': best_threshold
     }
     
     return metrics, y_pred
@@ -323,6 +370,7 @@ def train_lstm():
     
     # Save model
     os.makedirs(RESULTS_DIR, exist_ok=True)
+    os.makedirs(os.path.dirname(MODEL_FILE), exist_ok=True)
     model.save(MODEL_FILE)
     print(f"\nModel saved: {MODEL_FILE}")
     

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewsettings>
+    <scheme name="parking_view">
+        <!-- Parking areas: Red, thick lines -->
+        <parkingArea color="1,0,0" width="5.0"/>
+        
+        <!-- Vehicles: Green -->
+        <vehicle color="0,1,0" width="2.0"/>
+        
+        <!-- Lanes: Light gray -->
+        <lane color="0.8,0.8,0.8" width="1.0"/>
+        
+        <!-- Edges: Dark gray -->
+        <edge color="0.5,0.5,0.5" width="1.0"/>
+        
+        <!-- Background: White -->
+        <background backgroundColor="1,1,1"/>
+    </scheme>
+    
+    <!-- Default view settings -->
+    <delay value="50"/>
+    <viewport zoom="150.0" x="575.0" y="400.0"/>
+    <scheme name="parking_view"/>
+</viewsettings>

@@ -21,7 +21,7 @@ PREDICTIONS_DIR = os.path.join(DATA_DIR, 'predictions')
 RESULTS_DIR = 'results'
 
 INPUT_FILE = os.path.join(PREDICTIONS_DIR, 'parking_states.csv')
-METRICS_FILE = os.path.join(RESULTS_DIR, 'simulation_metrics.csv')
+METRICS_FILE = os.path.join(RESULTS_DIR, 'benchmark_final_results.csv')
 OUTPUT_FILE = os.path.join(DATA_DIR, 'wsn_processed_data.csv')
 
 # Simulation parameters
